@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pool Shack Website Concept</title>
+  <meta name="description" content="Private TechVision concept demo for Pool Shack in Altamonte Springs, FL.">
+  <style>
+    :root {
+      --ink: #10212a;
+      --muted: #5d6d75;
+      --paper: #ffffff;
+      --soft: #eef7f7;
+      --line: #d4e3e3;
+      --teal: #087a86;
+      --teal-dark: #064c59;
+      --sun: #f2b84b;
+      --coral: #d45f43;
+      --navy: #162d3a;
+      --shadow: 0 18px 42px rgba(16, 33, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--soft);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .concept-bar {
+      background: var(--navy);
+      color: #f7fbfb;
+      padding: 9px 18px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 45, 58, 0.94);
+      color: #ffffff;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      width: min(1180px, calc(100% - 32px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--sun);
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .brand strong,
+    .brand span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .brand strong {
+      font-size: 18px;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      color: #d5e7e8;
+      font-size: 13px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 10px 14px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .button.primary {
+      background: var(--sun);
+      color: var(--ink);
+    }
+
+    .button.secondary {
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      background: transparent;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 650px;
+      display: grid;
+      align-items: stretch;
+      overflow: hidden;
+      color: #ffffff;
+      background: var(--navy);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 35, 45, 0.94) 0%, rgba(7, 35, 45, 0.72) 44%, rgba(7, 35, 45, 0.14) 100%),
+        url("assets/pool-service-hero.png") center right / cover no-repeat;
+    }
+
+    .hero-inner {
+      position: relative;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 76px 0 58px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.45fr);
+      gap: 36px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 5px 11px;
+      color: #ecfbfb;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin: 18px 0;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-bottom: 28px;
+      color: #d9ecee;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .proof-panel {
+      align-self: end;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 18px;
+      background: rgba(7, 35, 45, 0.68);
+      box-shadow: var(--shadow);
+    }
+
+    .proof-panel h2 {
+      margin-bottom: 12px;
+      color: #ffffff;
+      font-size: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--sun);
+      font-size: 26px;
+    }
+
+    .stat span {
+      color: #d9ecee;
+      font-size: 13px;
+    }
+
+    main {
+      background: var(--soft);
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.55fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-head p,
+    .lead {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .service {
+      min-height: 198px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(16, 33, 42, 0.05);
+    }
+
+    .service-kicker {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .service h3 {
+      margin-bottom: 9px;
+      font-size: 22px;
+    }
+
+    .service p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(330px, 0.55fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: var(--paper);
+    }
+
+    .step-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 5px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .quote-box {
+      position: sticky;
+      top: 92px;
+      border-radius: 8px;
+      padding: 22px;
+      background: var(--teal-dark);
+      color: #ffffff;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box h2 {
+      font-size: 28px;
+    }
+
+    .quote-box p {
+      color: #d9ecee;
+      line-height: 1.55;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      color: #eefafa;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 12px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #c5dfe2;
+    }
+
+    .form-note {
+      min-height: 20px;
+      margin: 3px 0 0;
+      color: #f7df9b;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .location-band {
+      background: #ffffff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .contact-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      background: #fbfefe;
+    }
+
+    .contact-item span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--coral);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .contact-item strong,
+    .contact-item a {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 900;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    footer {
+      padding: 24px 0 92px;
+      background: var(--navy);
+      color: #cde3e5;
+      font-size: 13px;
+    }
+
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .mobile-call {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 30;
+      display: none;
+      min-height: 54px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      background: var(--sun);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      box-shadow: 0 14px 38px rgba(16, 33, 42, 0.28);
+    }
+
+    @media (max-width: 920px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px 0;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .nav-actions .button {
+        flex: 1;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(180deg, rgba(7, 35, 45, 0.9) 0%, rgba(7, 35, 45, 0.72) 62%, rgba(7, 35, 45, 0.35) 100%),
+          url("assets/pool-service-hero.png") center / cover no-repeat;
+      }
+
+      .hero-inner,
+      .section-head,
+      .split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 54px 0 38px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quote-box {
+        position: static;
+      }
+
+      .mobile-call {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .concept-bar {
+        text-align: left;
+      }
+
+      .brand span {
+        white-space: normal;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .services-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">Private website concept prepared by TechVision for Pool Shack. Not the official business website.</div>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Pool Shack concept home">
+        <span class="brand-mark">PS</span>
+        <span>
+          <strong>Pool Shack</strong>
+          <span>Altamonte Springs pool service</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a class="button secondary" href="#services">Services</a>
+        <a class="button secondary" href="#quote">Request service</a>
+        <a class="button primary" href="tel:4076821280">Call (407) 682-1280</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">4.9 stars from 146 Google reviews</span>
+        <h1>Pool service requests should be easy to capture.</h1>
+        <p class="hero-copy">A clean website concept for Pool Shack that gives local homeowners a fast way to call, request recurring care, and explain pool issues before the follow-up conversation.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="tel:4076821280">Call Pool Shack</a>
+          <a class="button secondary" href="#quote">Request pool service</a>
+        </div>
+      </div>
+
+      <aside class="proof-panel" aria-labelledby="proof-heading">
+        <h2 id="proof-heading">Why this site would matter</h2>
+        <div class="stats">
+          <div class="stat">
+            <strong>146</strong>
+            <span>existing review signals</span>
+          </div>
+          <div class="stat">
+            <strong>4.9</strong>
+            <span>Google rating</span>
+          </div>
+          <div class="stat">
+            <strong>1 tap</strong>
+            <span>from mobile search to call</span>
+          </div>
+          <div class="stat">
+            <strong>24/7</strong>
+            <span>service request capture</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Make pool care requests easier to route.</h2>
+            <p class="lead">Pool owners usually need one clear next step: schedule recurring care, ask for a cleanup, report a water issue, or get help with an equipment question.</p>
+          </div>
+          <p>This concept turns the home page into a simple path: pick the service need, call Pool Shack, or send enough detail for follow-up.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service">
+            <span class="service-kicker">01</span>
+            <h3>Recurring pool care</h3>
+            <p>Help homeowners request weekly or routine pool service without waiting for a callback first.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">02</span>
+            <h3>One-time cleanup</h3>
+            <p>Give green, cloudy, or neglected pool requests a direct intake path.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">03</span>
+            <h3>Water balancing</h3>
+            <p>Capture water quality concerns and timing before the follow-up conversation.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">04</span>
+            <h3>Seasonal service</h3>
+            <p>Make it easier to request help before heavy-use weekends, storms, or travel seasons.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">05</span>
+            <h3>Equipment questions</h3>
+            <p>Route pump, filter, and cleaner questions into one clear request form.</p>
+          </article>
+          <article class="service">
+            <span class="service-kicker">06</span>
+            <h3>Service-area calls</h3>
+            <p>Give nearby homeowners a fast way to confirm whether Pool Shack can help.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote" class="location-band">
+      <div class="wrap split">
+        <div>
+          <div class="section-head" style="display:block;margin-bottom:24px;">
+            <h2>From Google search to a cleaner service request.</h2>
+            <p class="lead">The goal is not a prettier page. The goal is more pool owners taking the next step instead of clicking back to another listing.</p>
+          </div>
+
+          <div class="steps">
+            <article class="step">
+              <span class="step-num">1</span>
+              <div>
+                <h3>Homeowner finds Pool Shack</h3>
+                <p>Google profile, map search, or referral traffic lands on a page built for phone-first action.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">2</span>
+              <div>
+                <h3>They call or submit the service need</h3>
+                <p>The page gives a direct call button and a short request form for people who cannot call right away.</p>
+              </div>
+            </article>
+            <article class="step">
+              <span class="step-num">3</span>
+              <div>
+                <h3>The business gets cleaner context</h3>
+                <p>Name, phone, pool type, service need, and timing are captured before the follow-up conversation.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <aside class="quote-box" aria-labelledby="quote-heading">
+          <h2 id="quote-heading">Request pool service</h2>
+          <p>This form shows the kind of intake Pool Shack could collect from website visitors.</p>
+          <form id="request-form">
+            <label>
+              Name
+              <input name="name" autocomplete="name" placeholder="Your name">
+            </label>
+            <label>
+              Phone
+              <input name="phone" autocomplete="tel" placeholder="Best number to call">
+            </label>
+            <label>
+              Pool type
+              <input name="pool" placeholder="Residential, commercial, screened, saltwater, etc.">
+            </label>
+            <label>
+              Service need
+              <select name="service">
+                <option>Recurring pool service</option>
+                <option>One-time cleanup</option>
+                <option>Water issue</option>
+                <option>Equipment question</option>
+                <option>Service-area question</option>
+                <option>Other pool help</option>
+              </select>
+            </label>
+            <label>
+              What is happening?
+              <textarea name="message" placeholder="Tell us what changed, how soon you need help, and whether the pool is currently usable."></textarea>
+            </label>
+            <button class="button primary" type="submit">Submit demo request</button>
+            <p class="form-note" id="form-note" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Clear contact paths for pool owners nearby.</h2>
+            <p class="lead">A local pool service site should make the next action obvious from every screen, especially on mobile.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span>Phone</span>
+            <a href="tel:4076821280">(407) 682-1280</a>
+          </div>
+          <div class="contact-item">
+            <span>Address</span>
+            <a href="https://maps.google.com/?cid=10787942757965326680&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noreferrer">790 N State Rd 434, Altamonte Springs, FL 32714</a>
+          </div>
+          <div class="contact-item">
+            <span>Reviews</span>
+            <strong>4.9 rating from 146 reviews</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Private concept demo by TechVision. Built for Pool Shack outreach review only.</span>
+      <a href="https://www.instagram.com/gsotobasile/" target="_blank" rel="noreferrer">Giancarlo Soto Basile</a>
+    </div>
+  </footer>
+
+  <a class="mobile-call" href="tel:4076821280">Call Pool Shack</a>
+
+  <script>
+    const form = document.getElementById("request-form");
+    const note = document.getElementById("form-note");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      note.textContent = "Demo only: in a live build this would send the request to the business by email, CRM, or text alert.";
+    });
+  </script>
+</body>
+</html>
